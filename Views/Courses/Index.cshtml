@@ -1,0 +1,66 @@
+@* Bu sayfa tek kurs degil, bir kurs listesi alir. *@
+@model IEnumerable<Course>
+
+@{
+    ViewData["Title"] = "Eğitimleri keşfet";
+}
+
+<section class="container page-heading">
+    <span class="eyebrow">ÖĞRENME KATALOĞU</span>
+    <h1>
+        Bir merakla başlar.<br />
+        <em>Bir beceriye dönüşür.</em>
+    </h1>
+    <p>İlgi alanını seç, sana uygun eğitimi bul ve ilk adımını at.</p>
+</section>
+
+<section class="container section catalog">
+    @* GET formu: secimleri /Courses?q=...&category=... adresine gonderir. *@
+    <form method="get" asp-controller="Courses" asp-action="Index" class="filters">
+        <label class="search-label">
+            <span class="sr-only">Kurs veya eğitmen ara</span>
+            <input type="search" name="q" value="@ViewBag.Query" placeholder="Kurs veya eğitmen ara…" />
+        </label>
+
+        <label>
+            <span class="sr-only">Kategori</span>
+            <select name="category">
+                <option value="">Tüm kategoriler</option>
+
+                @foreach (string category in ViewBag.Categories)
+                {
+                    <option value="@category" selected="@(ViewBag.Category == category)">
+                        @category
+                    </option>
+                }
+            </select>
+        </label>
+
+        <button class="button" type="submit">Ara →</button>
+        <a class="text-link" asp-action="Index">Temizle</a>
+    </form>
+
+    <div class="result-line">
+        <span>@Model.Count() eğitim bulundu</span>
+        <span>Yeni bir şey öğrenmek için güzel bir gün.</span>
+    </div>
+
+    @* Liste bossa kullaniciya neden kart gormedigini soyle. *@
+    @if (!Model.Any())
+    {
+        <div class="panel">
+            <h2>Eğitim bulunamadı</h2>
+            <p>Başka bir kelime veya kategori deneyebilirsin.</p>
+        </div>
+    }
+
+    @* Her kurs icin ortak kart dosyasini bir kez calistir. *@
+    <div class="course-grid">
+        @foreach (var course in Model)
+        {
+            <partial name="_CourseCard" model="course" />
+        }
+        
+    </div>
+</section>
+

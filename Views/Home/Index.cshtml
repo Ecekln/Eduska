@@ -1,0 +1,98 @@
+@* Ana sayfa: controller ilk uc kursu gonderir; foreach ile kartlari gosteririz. *@
+@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Öğrenmenin yeni yolu";
+}
+<section class="hero container">
+    <div class="hero-copy">
+        <span class="eyebrow">
+            <i>
+        </i> GELECEĞİNE BİR ADIM AT</span>
+        <h1>Merakını takip et.<br />
+            <em>Potansiyelini</em>
+            <br />keşfet.</h1>
+        <p>Yeni beceriler kazan, hedeflerine yaklaş. Kendi hızında öğrenebileceğin eğitimlerle yolculuğuna bugün başla.</p>
+        <div class="actions">
+            <a class="button" asp-controller="Courses" asp-action="Index">Eğitimleri keşfet <span>↗</span>
+            </a>
+            <a class="text-link" asp-controller="Home" asp-action="About">Bizi tanı <span>→</span>
+            </a>
+        </div>
+        <div class="hero-note">
+            <span class="avatars">
+                <b>E</b>
+                <b>M</b>
+                <b>S</b>
+            </span>
+            <span>Her büyük fikir, <strong>öğrenmekle başlar.</strong>
+            </span>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="visual-top">
+            <span>YOUR NEXT CHAPTER</span>
+
+        </div>
+        <div class="visual-title">Learn.<br />Grow.<br />
+            <em>Repeat.</em>
+        </div>
+        <div class="orb orb-one">
+        </div>
+        <div class="orb orb-two">
+        </div>
+        <div class="floating-card">
+            <span class="float-icon">✓</span>
+            <div>
+                <strong>Küçük adımlar, büyük gelişim.</strong>
+                <span>Bugün kendine yatırım yap.</span>
+            </div>
+        </div>
+        <div class="visual-bottom">
+            <span>ÖĞRENMEK İÇİN DOĞRU ZAMAN</span>
+            <strong>ŞİMDİ ↗</strong>
+        </div>
+    </div>
+</section>
+<section class="benefits container">
+    <div>
+        <span>01 /</span>
+        <strong>Kendi hızında öğren</strong>
+        <p>Programını kendin belirle.</p>
+    </div>
+    <div>
+        <span>02 /</span>
+        <strong>Yeni alanlar keşfet</strong>
+        <p>Merakını beceriye dönüştür.</p>
+    </div>
+    <div>
+        <span>03 /</span>
+        <strong>Gelişimini takip et</strong>
+        <p>Her adımda ilerlemeni gör.</p>
+    </div>
+</section>
+<section class="container section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">İLK ADIMINI SEÇ</span>
+            <h2>Öne çıkan eğitimler</h2>
+        </div>
+        <a class="text-link" asp-controller="Courses" asp-action="Index">Tüm eğitimler →</a>
+    </div>
+    <div class="course-grid">
+        @foreach (var course in Model)
+        {
+            <partial name="_CourseCard" model="course" />
+        }
+    </div>
+</section>
+<section class="container callout">
+    <div>
+        <span class="eyebrow">SENİN YOLCULUĞUN, SENİN HIZIN</span>
+        <h2>Bir sonraki adımın<br />burada başlıyor.</h2>
+    </div>
+    <a class="button light" asp-controller="Student" asp-action="Dashboard">Örnek paneli incele ↗</a>
+</section>
+
+
+
+

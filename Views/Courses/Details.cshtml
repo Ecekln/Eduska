@@ -1,0 +1,44 @@
+@* Tek kurs alir. Alanlari Model.Title, Model.Description gibi okuyabiliriz. *@
+@model Course
+@{
+    ViewData["Title"] = Model.Title;
+}
+<section class="container section">
+    <a class="text-link" asp-action="Index">← Eğitimlere dön</a>
+    <div class="detail-grid">
+        <div>
+            <span class="eyebrow">@Model.Category · @Model.Level</span>
+            <h1>@Model.Title</h1>
+            <p class="lead">@Model.Description</p>
+            <p>Eğitmen: <strong>@Model.Instructor</strong>
+            </p>
+            <div class="tags">
+                <span class="badge">@Model.Lessons ders</span>
+                <span class="badge">@Model.Hours saat</span>
+                <span class="badge">@Model.Level</span>
+            </div>
+            <div class="panel syllabus">
+                <h2>Bu eğitimde seni neler bekliyor?</h2>
+                <ol>
+                    <li>Temel kavramlar ve başlangıç</li>
+                    <li>Örneklerle uygulama</li>
+                    <li>Becerilerini geliştiren alıştırmalar</li>
+                    <li>Öğrendiklerini bir araya getirme</li>
+                </ol>
+                <p class="muted">Bu içerik planı tanıtım amaçlı örnektir.</p>
+            </div>
+        </div>
+        <aside class="panel detail-aside">
+            <div class="course-art @Model.Color">
+                <strong>@Model.Symbol</strong>
+            </div>
+            <h3>Bir sonraki adımını at.</h3>
+            <p>Bu sürümde eğitimler tanıtım amaçlıdır. Kayıt ve ders izleme özellikleri sonraki aşamada eklenecektir.</p>
+            <a class="button" asp-controller="Student" asp-action="MyCourses">Örnek eğitimlerimi gör ↗</a>
+        </aside>
+    </div>
+</section>
+
+
+
+

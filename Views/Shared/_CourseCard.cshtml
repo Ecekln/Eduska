@@ -1,0 +1,29 @@
+@* Partial view: bir kurs kartini olusturur. Degisiklik kullanan tum sayfalara yansir. *@
+@model Course
+<article class="course-card">
+    <a class="course-art @Model.Color" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.Id" aria-label="@Model.Title detayları">
+        <span class="art-label">@Model.Category.ToUpperInvariant()</span>
+        <strong>@Model.Symbol</strong>
+        <span class="art-bottom">EDUŞKA / LEARNING SERIES <span>↗</span>
+        </span>
+    </a>
+    <div class="course-body">
+        <div class="course-meta">
+            <span>@Model.Category</span>
+            <span>★ 4.8 <small>(örnek)</small>
+            </span>
+        </div>
+        <h3>
+            <a asp-controller="Courses" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a>
+        </h3>
+        <p>@Model.Instructor</p>
+        <div class="course-bottom">
+            <span>@Model.Lessons ders · @Model.Hours saat</span>
+            <span class="badge">@Model.Level</span>
+        </div>
+    </div>
+</article>
+
+
+
+

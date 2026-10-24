@@ -1,0 +1,37 @@
+@* Ornek kayitli kurslari listeler; kart ve ilerleme cubugu birlikte gosterilir. *@
+@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Eğitimlerim";
+}
+<section class="container page-heading">
+    <span class="eyebrow">KİŞİSEL ÖĞRENME ALANIN · ÖRNEK VERİLER</span>
+    <h1>Her adım,<br />
+        <em>seni ileri taşır.</em>
+    </h1>
+    <p>Eğitimlerini ve örnek ilerleme durumlarını burada görebilirsin.</p>
+    <div class="tabs">
+        <a asp-action="Dashboard">Genel bakış</a>
+        <a class="active" asp-action="MyCourses">Eğitimlerim</a>
+    </div>
+</section>
+<section class="container section">
+    <div class="course-grid">
+        @foreach (var course in Model)
+        {
+            <div>
+                <partial name="_CourseCard" model="course" />
+                <div class="enrollment-progress">
+                    <div class="progress" role="progressbar" aria-label="@course.Title ilerlemesi" aria-valuenow="@course.Progress" aria-valuemin="0" aria-valuemax="100">
+                        <span style="width: @(course.Progress)%">
+                        </span>
+                    </div>
+                    <small>%@course.Progress tamamlandı</small>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+
+
+

@@ -1,0 +1,52 @@
+@* Ortak cerceve: menu ve footer burada; sayfa icerigi RenderBody noktasina gelir. *@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] • Eduşka</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/eduska-book.svg" asp-append-version="true" />
+
+    @*cssin sayfalara bağlandığı yer*@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <img class="brand-wordmark" src="~/images/eduska-wordmark-rosegold.png" asp-append-version="true"
+                     alt="Eduşka" width="150" height="50" />
+            </a>
+            <button class="menu-toggle" aria-controls="navigation" aria-expanded="false"
+                    aria-label="Menüyü aç">☰</button>
+            <nav id="navigation" aria-label="Ana gezinme">
+                <a asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                <a asp-controller="Courses" asp-action="Index">Eğitimleri Keşfet</a>
+                <a asp-controller="Home" asp-action="About">Hakkımızda</a>
+                <a class="button small" asp-controller="Student" asp-action="Dashboard">Öğrenci Paneli <span>↗</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <main>@RenderBody()</main>
+    <footer>
+        <div class="container footer-content">
+            <a class="brand" asp-controller="Home" asp-action="Index"><img class="brand-wordmark"
+                                                                               src="~/images/eduska-wordmark-rosegold.png" asp-append-version="true" alt="Eduşka" width="150"
+                                                                               height="50" /></a>
+                <p>Yeni bir beceri. Yeni bir başlangıç.</p>
+                <span>© @DateTime.Now.Year Eduşka · Ders projesi</span>
+            </div>
+        </footer>
+        <script src="~/js/site.js" asp-append-version="true">
+        </script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
+</html>
+
+
+
+
