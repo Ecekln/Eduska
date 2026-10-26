@@ -21,7 +21,12 @@
     <div class="tabs">
         <a class="active" asp-action="Dashboard">Genel bakış</a>
         <a asp-action="MyCourses">Eğitimlerim →</a>
+        <a asp-action="NewGoal">Hedef ekle</a>
     </div>
+    @if (TempData["Message"] is string message)
+    {
+        <div class="alert-success" role="status">✓ @message</div>
+    }
 </section>
 <section class="container stats">
     <div class="panel">
@@ -60,6 +65,14 @@
             </article>
         }
     </div>
+</section>
+<section class="container section">
+    <div class="section-heading">
+        <h2>Çalışma hedeflerin</h2>
+        <a class="text-link" asp-action="NewGoal">Hedef ekle →</a>
+    </div>
+    @* ViewComponent: Hedef ekle formunda girilen veriler burada listelenir. *@
+    @await Component.InvokeAsync("StudyGoals")
 </section>
 
 

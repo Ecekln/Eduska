@@ -1050,3 +1050,164 @@ small {
     background: #DCEDED;
     color: #376F76
 }
+/* Calisma hedefleri: form, ViewComponent ve _GoalItem partial */
+textarea {
+    font: inherit;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff8f5;
+    color: var(--ink);
+    width: 100%;
+    resize: vertical
+}
+
+textarea:focus-visible {
+    outline: 3px solid #cf9b9f;
+    outline-offset: 4px
+}
+
+.goal-form {
+    display: grid;
+    gap: 20px
+}
+
+.form-field {
+    display: grid;
+    gap: 8px
+}
+
+.form-field label {
+    font-weight: 600;
+    font-size: 13px
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px
+}
+
+.goal-form .button {
+    justify-self: start
+}
+
+.form-error,
+.field-validation-error {
+    color: #b3364a;
+    font-size: 12px
+}
+
+.form-error ul {
+    margin: 0;
+    padding-left: 18px
+}
+
+.input-validation-error {
+    border-color: #b3364a;
+    background: #fff1f1
+}
+
+.alert-success {
+    margin-top: 22px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #e6f4ea;
+    color: #2f5d3a;
+    border: 1px solid #c6e3cf
+}
+
+.goal-widget {
+    display: grid;
+    gap: 16px;
+    justify-items: start
+}
+
+.goal-list {
+    display: grid;
+    gap: 14px;
+    width: 100%
+}
+
+.goal-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px
+}
+
+.goal-item .mini-art {
+    width: 64px;
+    height: 64px;
+    font-size: 22px
+}
+
+.goal-info {
+    flex: 1;
+    min-width: 0
+}
+
+.goal-info h3 {
+    margin: 4px 0 6px
+}
+
+.goal-info p {
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere
+}
+
+.goal-info .tags {
+    flex-wrap: wrap;
+    margin: 12px 0 0
+}
+
+.badge.late {
+    background: #fde2e2;
+    color: #b3364a
+}
+
+.goal-empty {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    background: white;
+    border: 1px dashed var(--line);
+    border-radius: 12px
+}
+
+.goal-empty p {
+    margin: 4px 0 0;
+    color: var(--muted)
+}
+
+@media(max-width:760px) {
+    .tabs {
+        gap: 18px;
+        flex-wrap: wrap
+    }
+
+    .form-row {
+        grid-template-columns: 1fr
+    }
+
+    .goal-form .button {
+        justify-self: stretch
+    }
+
+    .goal-item {
+        padding: 16px;
+        gap: 14px
+    }
+
+    .goal-item .mini-art {
+        width: 48px;
+        height: 48px;
+        font-size: 18px
+    }
+}

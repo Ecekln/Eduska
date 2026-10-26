@@ -19,6 +19,15 @@ Tarayıcı: http://localhost:5180
 - Altı Razor sayfası; kurs listeleri foreach ile C# modelinden üretilir.
 - Mobil menü, responsive CSS, kurs arama ve kategori filtreleme.
 
+## 2. hafta isterleri
+- ViewComponent: `StudyGoals` (ViewComponents/StudyGoalsViewComponent.cs).
+  Öğrenci panelinde tüm hedefleri, eğitim detay sayfasında yalnızca o eğitimin hedeflerini gösterir.
+- PartialView: `_CourseCard` (Ana sayfa, Eğitimler, Eğitimlerim) ve `_GoalItem` (hedef listeleri).
+- Form ve veri aktarımı: /Student/NewGoal formu HtmlHelper'larla (`Html.BeginForm`, `LabelFor`,
+  `DropDownListFor`, `TextBoxFor`, `TextAreaFor`, `ValidationMessageFor`) oluşturulur.
+  Kaydedilen hedef /Student/Dashboard ve /Courses/Details/{id} sayfalarında görünür.
+  Hedefler `StudyGoalStore` içinde bellekte tutulur; uygulama yeniden başlatılınca silinir.
+
 ## Yapı
 Controllers isteği alır, Models veriyi tanımlar, Views HTML ve Razor ile sayfayı üretir.
 CourseCatalog şimdilik bellekte örnek veri sağlar. Öğrenci paneli örnektir; giriş, kayıt,
@@ -26,7 +35,7 @@ ders izleme ve kalıcı ilerleme henüz uygulanmamıştır.
 Sonraki haftalarda veritabanı ve kullanıcı rolleri eklenebilir.
 
 ## Kontrol adresleri
-/, /Home/About, /Courses, /Courses/Details/1, /Student/Dashboard, /Student/MyCourses
+/, /Home/About, /Courses, /Courses/Details/1, /Student/Dashboard, /Student/MyCourses, /Student/NewGoal
 
 ## Ekip olarak calisma
 

@@ -1,0 +1,31 @@
+@* Partial view: tek bir calisma hedefini gosterir. ViewComponent ve hedef listesi ortak kullanir. *@
+@model StudyGoal
+@{
+    // Kalan gun sayisina gore kisa bir durum metni.
+    string remaining = $"{Model.DaysLeft} gün kaldı";
+    if (Model.DaysLeft == 0)
+    {
+        remaining = "Bugün son gün";
+    }
+    else if (Model.DaysLeft < 0)
+    {
+        remaining = "Süresi geçti";
+    }
+}
+<article class="goal-item">
+    <a class="mini-art @Model.CourseColor" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId"
+       aria-label="@Model.CourseTitle detayları">@Model.CourseSymbol</a>
+    <div class="goal-info">
+        <span class="muted">@Model.CourseTitle</span>
+        <h3>@Model.Title</h3>
+        @if (!string.IsNullOrWhiteSpace(Model.Note))
+        {
+            <p>@Model.Note</p>
+        }
+        <div class="tags">
+            <span class="badge">Haftada @Model.WeeklyHours saat</span>
+            <span class="badge">@Model.TargetDate.ToString("dd.MM.yyyy")</span>
+            <span class="badge @(Model.DaysLeft < 0 ? "late" : "")">@remaining</span>
+        </div>
+    </div>
+</article>

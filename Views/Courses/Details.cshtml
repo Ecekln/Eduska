@@ -27,6 +27,11 @@
                 </ol>
                 <p class="muted">Bu içerik planı tanıtım amaçlı örnektir.</p>
             </div>
+            <div class="syllabus">
+                <h2>Bu eğitim için hedeflerin</h2>
+                @* Ayni ViewComponent, burada sadece bu kursun hedeflerini gosterir. *@
+                @await Component.InvokeAsync("StudyGoals", new { courseId = Model.Id })
+            </div>
         </div>
         <aside class="panel detail-aside">
             <div class="course-art @Model.Color">
