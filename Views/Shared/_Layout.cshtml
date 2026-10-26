@@ -30,7 +30,16 @@
             </nav>
         </div>
     </header>
-    <main>@RenderBody()</main>
+    <main>
+        @* Form kaydedildikten sonra gelen tek seferlik bilgi mesaji (TempData). *@
+        @if (TempData["Message"] is string message)
+        {
+            <div class="container">
+                <div class="alert-success" role="status">✓ @message</div>
+            </div>
+        }
+        @RenderBody()
+    </main>
     <footer>
         <div class="container footer-content">
             <a class="brand" asp-controller="Home" asp-action="Index"><img class="brand-wordmark"

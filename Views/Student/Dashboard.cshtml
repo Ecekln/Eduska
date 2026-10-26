@@ -23,10 +23,6 @@
         <a asp-action="MyCourses">Eğitimlerim →</a>
         <a asp-action="NewGoal">Hedef ekle</a>
     </div>
-    @if (TempData["Message"] is string message)
-    {
-        <div class="alert-success" role="status">✓ @message</div>
-    }
 </section>
 <section class="container stats">
     <div class="panel">

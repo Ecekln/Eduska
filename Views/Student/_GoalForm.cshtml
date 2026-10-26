@@ -1,0 +1,59 @@
+@* Partial view: hedef formu. NewGoal ve EditGoal sayfalari ortak kullanir.
+   Tum form elemanlari HtmlHelper (Html.*) metotlariyla uretilir.
+   Id 0 ise yeni hedef (NewGoal), degilse duzenleme (EditGoal) formudur. *@
+@model StudyGoal
+@{
+    bool isEdit = Model.Id > 0;
+    string action = isEdit ? "EditGoal" : "NewGoal";
+    object routeValues = isEdit ? new { id = Model.Id } : new { };
+}
+@using (Html.BeginForm(action, "Student", routeValues, FormMethod.Post, true, new { @class = "panel goal-form", novalidate = "novalidate" }))
+{
+    @* POST formlarda BeginForm AntiForgery token'i otomatik ekler. *@
+    @Html.ValidationSummary(true, "", new { @class = "form-error" })
+
+    @if (isEdit)
+    {
+        @* Kaydettikten sonra kullaniciyi geldigi sayfaya geri gondermek icin. *@
+        @Html.Hidden("returnUrl", (string?)ViewBag.ReturnUrl)
+    }
+
+    <div class="form-field">
+        @Html.LabelFor(m => m.CourseId)
+        @Html.DropDownListFor(m => m.CourseId, (SelectList)ViewBag.Courses, "Bir eğitim seç…")
+        @Html.ValidationMessageFor(m => m.CourseId, "", new { @class = "form-error" })
+    </div>
+
+    <div class="form-field">
+        @Html.LabelFor(m => m.Title)
+        @Html.TextBoxFor(m => m.Title, new { placeholder = "Örn. İlk 5 dersi bitir", maxlength = 80 })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "form-error" })
+    </div>
+
+    <div class="form-row">
+        <div class="form-field">
+            @Html.LabelFor(m => m.WeeklyHours)
+            @Html.TextBoxFor(m => m.WeeklyHours, new { type = "number", min = 1, max = 40 })
+            @Html.ValidationMessageFor(m => m.WeeklyHours, "", new { @class = "form-error" })
+        </div>
+        <div class="form-field">
+            @Html.LabelFor(m => m.TargetDate)
+            @Html.TextBoxFor(m => m.TargetDate, "{0:yyyy-MM-dd}", new { type = "date" })
+            @Html.ValidationMessageFor(m => m.TargetDate, "", new { @class = "form-error" })
+        </div>
+    </div>
+
+    <div class="form-field">
+        @Html.LabelFor(m => m.Note)
+        @Html.TextAreaFor(m => m.Note, 4, 40, new { placeholder = "Bu hedef senin için neden önemli?", maxlength = 300 })
+        @Html.ValidationMessageFor(m => m.Note, "", new { @class = "form-error" })
+    </div>
+
+    <div class="form-actions">
+        <button class="button" type="submit">@(isEdit ? "Değişiklikleri kaydet →" : "Hedefi kaydet →")</button>
+        @if (isEdit)
+        {
+            <a class="text-link" href="@(Url.IsLocalUrl((string?)ViewBag.ReturnUrl) ? ViewBag.ReturnUrl : Url.Action("Dashboard"))">Vazgeç</a>
+        }
+    </div>
+}

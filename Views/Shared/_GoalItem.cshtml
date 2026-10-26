@@ -28,4 +28,8 @@
             <span class="badge @(Model.DaysLeft < 0 ? "late" : "")">@remaining</span>
         </div>
     </div>
+    @* returnUrl: duzenleme bitince bu karti gordugumuz sayfaya geri doneriz. *@
+    <a class="goal-edit" asp-controller="Student" asp-action="EditGoal" asp-route-id="@Model.Id"
+       asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+       aria-label="@Model.Title hedefini düzenle">✎ Düzenle</a>
 </article>

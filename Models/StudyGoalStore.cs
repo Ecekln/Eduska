@@ -29,4 +29,37 @@ public static class StudyGoalStore
             goals.Add(goal);
         }
     }
+
+    public static StudyGoal? Find(int id)
+    {
+        lock (locker)
+        {
+            return goals.FirstOrDefault(goal => goal.Id == id);
+        }
+    }
+
+    // Formdan gelen yeni degerleri mevcut hedefin uzerine yazar.
+    // Bulunamazsa false doner.
+    public static bool Update(StudyGoal updated)
+    {
+        lock (locker)
+        {
+            var goal = goals.FirstOrDefault(goal => goal.Id == updated.Id);
+
+            if (goal == null)
+            {
+                return false;
+            }
+
+            goal.CourseId = updated.CourseId;
+            goal.CourseTitle = updated.CourseTitle;
+            goal.CourseColor = updated.CourseColor;
+            goal.CourseSymbol = updated.CourseSymbol;
+            goal.Title = updated.Title;
+            goal.WeeklyHours = updated.WeeklyHours;
+            goal.TargetDate = updated.TargetDate;
+            goal.Note = updated.Note;
+            return true;
+        }
+    }
 }

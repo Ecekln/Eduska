@@ -1,0 +1,34 @@
+@* Hedef duzenleme sayfasi. NewGoal ile ayni _GoalForm partial'ini kullanir. *@
+@model StudyGoal
+@{
+    ViewData["Title"] = "Hedefi düzenle";
+}
+<section class="container page-heading">
+    <span class="eyebrow">ÇALIŞMA PLANIN</span>
+    <h1>Planını güncelle,<br />
+        <em>yoluna devam et.</em>
+    </h1>
+    <p>Hedefini değiştirdiğinde öğrenci panelinde ve eğitimin detay sayfasında güncel hali görünür.</p>
+    <div class="tabs">
+        <a asp-action="Dashboard">Genel bakış</a>
+        <a asp-action="MyCourses">Eğitimlerim</a>
+        <a asp-action="NewGoal">Hedef ekle</a>
+    </div>
+</section>
+<section class="container section">
+    <div class="detail-grid form-grid">
+        <partial name="_GoalForm" model="Model" />
+
+        <aside class="panel lavender detail-aside">
+            <span class="eyebrow">DÜZENLENEN HEDEF</span>
+            <h3>@Model.CourseTitle</h3>
+            <p>Oluşturulma: @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+            <p class="muted">Hedef tarihi bugünden önce olamaz. Süresi geçmiş bir hedefi yeni bir tarihle güncelleyebilirsin.</p>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

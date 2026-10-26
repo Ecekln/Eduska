@@ -26,6 +26,8 @@ Tarayıcı: http://localhost:5180
 - Form ve veri aktarımı: /Student/NewGoal formu HtmlHelper'larla (`Html.BeginForm`, `LabelFor`,
   `DropDownListFor`, `TextBoxFor`, `TextAreaFor`, `ValidationMessageFor`) oluşturulur.
   Kaydedilen hedef /Student/Dashboard ve /Courses/Details/{id} sayfalarında görünür.
+  Her hedef kartındaki "Düzenle" linki /Student/EditGoal/{id} formunu açar; NewGoal ve EditGoal
+  aynı `_GoalForm` partial'ını kullanır.
   Hedefler `StudyGoalStore` içinde bellekte tutulur; uygulama yeniden başlatılınca silinir.
 
 ## Yapı
@@ -35,7 +37,7 @@ ders izleme ve kalıcı ilerleme henüz uygulanmamıştır.
 Sonraki haftalarda veritabanı ve kullanıcı rolleri eklenebilir.
 
 ## Kontrol adresleri
-/, /Home/About, /Courses, /Courses/Details/1, /Student/Dashboard, /Student/MyCourses, /Student/NewGoal
+/, /Home/About, /Courses, /Courses/Details/1, /Student/Dashboard, /Student/MyCourses, /Student/NewGoal, /Student/EditGoal/{id}
 
 ## Ekip olarak calisma
 
