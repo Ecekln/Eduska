@@ -1,9 +1,24 @@
+using Eduska.Models;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+var databaseDirectory = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+Directory.CreateDirectory(databaseDirectory);
+var connectionString = new SqliteConnectionStringBuilder
+{
+    DataSource = Path.Combine(databaseDirectory, "eduska.db")
+}.ToString();
+builder.Services.AddDbContext<EduskaDbContext>(options => options.UseSqlite(connectionString));
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<EduskaDbContext>().Database.EnsureCreated();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

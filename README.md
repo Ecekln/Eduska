@@ -28,13 +28,28 @@ Tarayıcı: http://localhost:5180
   Kaydedilen hedef /Student/Dashboard ve /Courses/Details/{id} sayfalarında görünür.
   Her hedef kartındaki "Düzenle" linki /Student/EditGoal/{id} formunu açar; NewGoal ve EditGoal
   aynı `_GoalForm` partial'ını kullanır.
-  Hedefler `StudyGoalStore` içinde bellekte tutulur; uygulama yeniden başlatılınca silinir.
+
+## Veritabanı ve sunum
+
+Çalışma hedeflerini ekleme, güncelleme ve silme işlemleri SQLite üzerinde çalışır. Uygulama ilk açılışta `App_Data/eduska.db` dosyasını oluşturur. Hedefler uygulama kapatılıp açıldığında da saklanır.
+
+Uygulamayı çalıştırın ve [Öğrenci Paneli](http://localhost:5180/Student/Dashboard) sayfasını açın. Proje klasöründeki ikinci terminalde Python 3 ile şu izleyiciyi çalıştırın:
+
+```powershell
+python scripts/watch_goals.py
+```
+
+İzleyici aynı SQLite dosyasını salt okunur açar, `StudyGoals` tablosunu her saniye sorgular ve sonuç değiştiğinde yeni satırları yazdırır. Uygulama ve terminali yan yana açarak şunları gösterin:
+
+1. **Hedef ekle** ile “Sunum hedefi” başlıklı, haftalık 3 saatlik bir hedef kaydedin. Terminalde yeni satırı ve kimliğini gösterin.
+2. **Düzenle** ile haftalık süreyi 5 saate çıkarın. Terminalde aynı kimliğe sahip satırın güncellendiğini gösterin.
+3. **Sil** düğmesine basıp onaylayın. Terminalde hedefin satırlardan çıktığını gösterin.
 
 ## Yapı
 Controllers isteği alır, Models veriyi tanımlar, Views HTML ve Razor ile sayfayı üretir.
 CourseCatalog şimdilik bellekte örnek veri sağlar. Öğrenci paneli örnektir; giriş, kayıt,
 ders izleme ve kalıcı ilerleme henüz uygulanmamıştır.
-Sonraki haftalarda veritabanı ve kullanıcı rolleri eklenebilir.
+Sonraki haftalarda kullanıcı rolleri eklenebilir.
 
 ## Kontrol adresleri
 /, /Home/About, /Courses, /Courses/Details/1, /Student/Dashboard, /Student/MyCourses, /Student/NewGoal, /Student/EditGoal/{id}

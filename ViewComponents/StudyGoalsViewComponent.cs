@@ -1,16 +1,17 @@
 using Eduska.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Eduska.ViewComponents;
 
 // ViewComponent: Ogrencinin hedeflerini kendi mantigiyla secip gosteren bagimsiz parca.
 // Kullanim: @await Component.InvokeAsync("StudyGoals", new { courseId = 1 })
 // courseId verilirse sadece o kursun hedefleri, verilmezse tum hedefler listelenir.
-public class StudyGoalsViewComponent : ViewComponent
+public class StudyGoalsViewComponent(EduskaDbContext database) : ViewComponent
 {
-    public IViewComponentResult Invoke(int? courseId = null, int max = 5)
+    public async Task<IViewComponentResult> InvokeAsync(int? courseId = null, int max = 5)
     {
-        var goals = StudyGoalStore.All.AsEnumerable();
+        var goals = database.StudyGoals.AsNoTracking();
 
         if (courseId.HasValue)
         {
@@ -21,6 +22,9 @@ public class StudyGoalsViewComponent : ViewComponent
         ViewBag.CourseId = courseId;
 
         // Views/Shared/Components/StudyGoals/Default.cshtml dosyasini calistirir.
-        return View(goals.Take(max).ToList());
+        return View(await goals.OrderByDescending(goal => goal.CreatedAt)
+            .ThenByDescending(goal => goal.Id)
+            .Take(max)
+            .ToListAsync());
     }
 }

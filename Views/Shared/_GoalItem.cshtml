@@ -29,7 +29,14 @@
         </div>
     </div>
     @* returnUrl: duzenleme bitince bu karti gordugumuz sayfaya geri doneriz. *@
-    <a class="goal-edit" asp-controller="Student" asp-action="EditGoal" asp-route-id="@Model.Id"
-       asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
-       aria-label="@Model.Title hedefini düzenle">✎ Düzenle</a>
+    <div class="goal-actions">
+        <a class="goal-edit" asp-controller="Student" asp-action="EditGoal" asp-route-id="@Model.Id"
+           asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+           aria-label="@Model.Title hedefini düzenle">✎ Düzenle</a>
+        <form method="post" asp-controller="Student" asp-action="DeleteGoal" asp-route-id="@Model.Id"
+              asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+              onsubmit="return confirm('Bu çalışma hedefi silinsin mi?')">
+            <button class="goal-edit goal-delete" type="submit" aria-label="@Model.Title hedefini sil">Sil</button>
+        </form>
+    </div>
 </article>
